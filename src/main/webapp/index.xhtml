@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>DataTable - Programmers</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { border-collapse: collapse; margin: 20px 0; }
+        th { background-color: #e8943a; color: white; padding: 8px 12px; text-align: left; }
+        td { padding: 6px 12px; border: 1px solid #ccc; }
+        caption { font-size: 1.4em; font-weight: bold; margin-bottom: 10px; }
+        .form-section { margin-top: 30px; padding: 15px; background: #f5f5f5; border-radius: 5px; }
+        .form-section label { display: inline-block; width: 150px; font-weight: bold; }
+        .form-section input { margin: 4px 0; padding: 4px; }
+        .btn { padding: 6px 16px; margin: 3px; cursor: pointer; border: none; border-radius: 3px; }
+        .btn-add { background: #4CAF50; color: white; }
+        .btn-delete { background: #f44336; color: white; }
+        .btn-edit { background: #2196F3; color: white; }
+        .btn-save { background: #FF9800; color: white; }
+        .btn-cancel { background: #9E9E9E; color: white; }
+        .btn-select { background: #607D8B; color: white; }
+    </style>
+</h:head>
+<h:body>
+
+    <!-- ====================== Formulaire DataTable ====================== -->
+    <h:form id="tableForm">
+
+        <h:dataTable var="programmer"
+                     value="#{company.programmers}"
+                     binding="#{company.dataTable}"
+                     border="1"
+                     styleClass="dataTable">
+
+            <f:facet name="caption">Liste des Programmeurs</f:facet>
+
+            <!-- First Name -->
+            <h:column>
+                <f:facet name="header">First Name</f:facet>
+                <h:inputText value="#{programmer.firstName}" rendered="#{company.editIndex == company.dataTable.rowIndex}" />
+                <h:outputText value="#{programmer.firstName}" rendered="#{company.editIndex != company.dataTable.rowIndex}" />
+            </h:column>
+
+            <!-- Last Name -->
+            <h:column>
+                <f:facet name="header">Last Name</f:facet>
+                <h:inputText value="#{programmer.lastName}" rendered="#{company.editIndex == company.dataTable.rowIndex}" />
+                <h:outputText value="#{programmer.lastName}" rendered="#{company.editIndex != company.dataTable.rowIndex}" />
+            </h:column>
+
+            <!-- Level -->
+            <h:column>
+                <f:facet name="header">Experience Level</f:facet>
+                <h:inputText value="#{programmer.level}" rendered="#{company.editIndex == company.dataTable.rowIndex}" />
+                <h:outputText value="#{programmer.level}" rendered="#{company.editIndex != company.dataTable.rowIndex}" />
+            </h:column>
+
+            <!-- Languages -->
+            <h:column>
+                <f:facet name="header">Languages</f:facet>
+                <h:inputText value="#{programmer.languageList}" rendered="#{company.editIndex == company.dataTable.rowIndex}" />
+                <h:outputText value="#{programmer.languageList}" rendered="#{company.editIndex != company.dataTable.rowIndex}" />
+            </h:column>
+
+            <!-- Actions -->
+            <h:column>
+                <f:facet name="header">Actions</f:facet>
+
+                <!-- Etat 1 : Ligne non sélectionnée → bouton Select -->
+                <h:commandButton value="Select" action="#{company.selectProgrammer}"
+                                 styleClass="btn btn-select"
+                                 rendered="#{company.selectedIndex != company.dataTable.rowIndex and company.editIndex != company.dataTable.rowIndex}" />
+
+                <!-- Etat 2 : Ligne sélectionnée → boutons Modifier / Supprimer / Annuler -->
+                <h:commandButton value="Modifier" action="#{company.editProgrammer}"
+                                 styleClass="btn btn-edit"
+                                 rendered="#{company.selectedIndex == company.dataTable.rowIndex and company.editIndex != company.dataTable.rowIndex}" />
+                <h:commandButton value="Supprimer" action="#{company.removeProgrammer}"
+                                 styleClass="btn btn-delete"
+                                 rendered="#{company.selectedIndex == company.dataTable.rowIndex and company.editIndex != company.dataTable.rowIndex}" />
+                <h:commandButton value="Annuler" action="#{company.cancelSelect}"
+                                 styleClass="btn btn-cancel"
+                                 rendered="#{company.selectedIndex == company.dataTable.rowIndex and company.editIndex != company.dataTable.rowIndex}" />
+
+                <!-- Etat 3 : Ligne en édition → boutons Sauvegarder / Annuler -->
+                <h:commandButton value="Sauvegarder" action="#{company.saveProgrammer}"
+                                 styleClass="btn btn-save"
+                                 rendered="#{company.editIndex == company.dataTable.rowIndex}" />
+                <h:commandButton value="Annuler" action="#{company.cancelEdit}"
+                                 styleClass="btn btn-cancel"
+                                 immediate="true"
+                                 rendered="#{company.editIndex == company.dataTable.rowIndex}" />
+            </h:column>
+
+        </h:dataTable>
+
+    </h:form>
+
+    <!-- ====================== Formulaire Ajout ====================== -->
+    <h:form id="addForm">
+        <div class="form-section">
+            <h3>Ajouter un programmeur</h3>
+            <div>
+                <label>Prénom :</label>
+                <h:inputText id="fname" value="#{company.newFirstName}" required="true" />
+            </div>
+            <div>
+                <label>Nom :</label>
+                <h:inputText id="lname" value="#{company.newLastName}" required="true" />
+            </div>
+            <div>
+                <label>Niveau :</label>
+                <h:inputText id="level" value="#{company.newLevel}" required="true" />
+            </div>
+            <div>
+                <label>Langages :</label>
+                <h:inputText id="langs" value="#{company.newLanguages}" />
+            </div>
+            <br/>
+            <h:commandButton value="Ajouter" action="#{company.addProgrammer}" styleClass="btn btn-add" />
+        </div>
+    </h:form>
+
+
+</h:body>
+</html>
+
